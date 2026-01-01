@@ -35,7 +35,7 @@ impl Nbt {
     pub fn parse_from_bytes(bytes: Vec<u8>, is_network_nbt: bool) -> Result<Self, NbtParseError> {
         let mut reader: ByteReader = bytes.into_iter();
         let root_tag_type_id = TypeIdType::decode(&mut reader)?;
-        if root_tag_type_id != TypeId::TagCompound.to_u8() {
+        if root_tag_type_id != TypeId::Compound.to_u8() {
             return Err(NbtParseError::UnexpectedTypeId);
         }
         let root_tag_name = if is_network_nbt {
@@ -64,7 +64,7 @@ impl Nbt {
 
     pub fn encode(root: NbtCompoundType, is_network_nbt: bool, root_name: String) -> Vec<u8> {
         let mut vec = Vec::new();
-        vec.push(TypeId::TagCompound.to_u8());
+        vec.push(TypeId::Compound.to_u8());
         if !is_network_nbt {
             vec.append(&mut root_name.encode());
         }
@@ -92,18 +92,18 @@ pub enum NbtTag {
 impl NbtTag {
     pub(crate) fn get_type_id(&self) -> TypeId {
         match self {
-            Self::Byte(_) => TypeId::TagByte,
-            Self::Short(_) => TypeId::TagShort,
-            Self::Int(_) => TypeId::TagInt,
-            Self::Long(_) => TypeId::TagLong,
-            Self::Float(_) => TypeId::TagFloat,
-            Self::Double(_) => TypeId::TagDouble,
-            Self::String(_) => TypeId::TagString,
-            Self::ByteArray(_) => TypeId::TagByteArray,
-            Self::IntArray(_) => TypeId::TagIntArray,
-            Self::LongArray(_) => TypeId::TagLongArray,
-            Self::List(_) => TypeId::TagList,
-            Self::Compound(_) => TypeId::TagCompound,
+            Self::Byte(_) => TypeId::Byte,
+            Self::Short(_) => TypeId::Short,
+            Self::Int(_) => TypeId::Int,
+            Self::Long(_) => TypeId::Long,
+            Self::Float(_) => TypeId::Float,
+            Self::Double(_) => TypeId::Double,
+            Self::String(_) => TypeId::String,
+            Self::ByteArray(_) => TypeId::ByteArray,
+            Self::IntArray(_) => TypeId::IntArray,
+            Self::LongArray(_) => TypeId::LongArray,
+            Self::List(_) => TypeId::List,
+            Self::Compound(_) => TypeId::Compound,
         }
     }
 }
@@ -147,56 +147,56 @@ pub enum NbtList {
 
 #[derive(PartialEq, Eq)]
 enum TypeId {
-    TagEnd = 0,
-    TagByte = 1,
-    TagShort = 2,
-    TagInt = 3,
-    TagLong = 4,
-    TagFloat = 5,
-    TagDouble = 6,
-    TagByteArray = 7,
-    TagString = 8,
-    TagList = 9,
-    TagCompound = 10,
-    TagIntArray = 11,
-    TagLongArray = 12,
+    End = 0,
+    Byte = 1,
+    Short = 2,
+    Int = 3,
+    Long = 4,
+    Float = 5,
+    Double = 6,
+    ByteArray = 7,
+    String = 8,
+    List = 9,
+    Compound = 10,
+    IntArray = 11,
+    LongArray = 12,
 }
 
 impl TypeId {
     pub fn from_u8(x: u8) -> Option<Self> {
         Some(match x {
-            0 => Self::TagEnd,
-            1 => Self::TagByte,
-            2 => Self::TagShort,
-            3 => Self::TagInt,
-            4 => Self::TagLong,
-            5 => Self::TagFloat,
-            6 => Self::TagDouble,
-            7 => Self::TagByteArray,
-            8 => Self::TagString,
-            9 => Self::TagList,
-            10 => Self::TagCompound,
-            11 => Self::TagIntArray,
-            12 => Self::TagLongArray,
+            0 => Self::End,
+            1 => Self::Byte,
+            2 => Self::Short,
+            3 => Self::Int,
+            4 => Self::Long,
+            5 => Self::Float,
+            6 => Self::Double,
+            7 => Self::ByteArray,
+            8 => Self::String,
+            9 => Self::List,
+            10 => Self::Compound,
+            11 => Self::IntArray,
+            12 => Self::LongArray,
             _ => return None,
         })
     }
 
-    pub fn to_u8(self) -> u8 {
+    pub fn to_u8(&self) -> u8 {
         match self {
-            Self::TagEnd => 0,
-            Self::TagByte => 1,
-            Self::TagShort => 2,
-            Self::TagInt => 3,
-            Self::TagLong => 4,
-            Self::TagFloat => 5,
-            Self::TagDouble => 6,
-            Self::TagByteArray => 7,
-            Self::TagString => 8,
-            Self::TagList => 9,
-            Self::TagCompound => 10,
-            Self::TagIntArray => 11,
-            Self::TagLongArray => 12,
+            Self::End => 0,
+            Self::Byte => 1,
+            Self::Short => 2,
+            Self::Int => 3,
+            Self::Long => 4,
+            Self::Float => 5,
+            Self::Double => 6,
+            Self::ByteArray => 7,
+            Self::String => 8,
+            Self::List => 9,
+            Self::Compound => 10,
+            Self::IntArray => 11,
+            Self::LongArray => 12,
         }
     }
 }

@@ -10,26 +10,26 @@ impl Decode for NbtCompoundType {
             let Some(type_id) = TypeId::from_u8(u8::decode(reader)?) else {
                 return Err(crate::NbtParseError::UnknownTypeId);
             };
-            if type_id == TypeId::TagEnd {
+            if type_id == TypeId::End {
                 break;
             }
             let tag_name = String::decode(reader)?;
             map.insert(
                 tag_name,
                 match type_id {
-                    TypeId::TagEnd => unreachable!(),
-                    TypeId::TagByte => NbtTag::Byte(i8::decode(reader)?),
-                    TypeId::TagShort => NbtTag::Short(i16::decode(reader)?),
-                    TypeId::TagInt => NbtTag::Int(i32::decode(reader)?),
-                    TypeId::TagLong => NbtTag::Long(i64::decode(reader)?),
-                    TypeId::TagFloat => NbtTag::Float(f32::decode(reader)?),
-                    TypeId::TagDouble => NbtTag::Double(f64::decode(reader)?),
-                    TypeId::TagString => NbtTag::String(String::decode(reader)?),
-                    TypeId::TagByteArray => NbtTag::ByteArray(<Vec<i8>>::decode(reader)?),
-                    TypeId::TagIntArray => NbtTag::IntArray(<Vec<i32>>::decode(reader)?),
-                    TypeId::TagLongArray => NbtTag::LongArray(<Vec<i64>>::decode(reader)?),
-                    TypeId::TagList => NbtTag::List(NbtList::decode(reader)?),
-                    TypeId::TagCompound => NbtTag::Compound(NbtCompoundType::decode(reader)?),
+                    TypeId::End => unreachable!(),
+                    TypeId::Byte => NbtTag::Byte(i8::decode(reader)?),
+                    TypeId::Short => NbtTag::Short(i16::decode(reader)?),
+                    TypeId::Int => NbtTag::Int(i32::decode(reader)?),
+                    TypeId::Long => NbtTag::Long(i64::decode(reader)?),
+                    TypeId::Float => NbtTag::Float(f32::decode(reader)?),
+                    TypeId::Double => NbtTag::Double(f64::decode(reader)?),
+                    TypeId::String => NbtTag::String(String::decode(reader)?),
+                    TypeId::ByteArray => NbtTag::ByteArray(<Vec<i8>>::decode(reader)?),
+                    TypeId::IntArray => NbtTag::IntArray(<Vec<i32>>::decode(reader)?),
+                    TypeId::LongArray => NbtTag::LongArray(<Vec<i64>>::decode(reader)?),
+                    TypeId::List => NbtTag::List(NbtList::decode(reader)?),
+                    TypeId::Compound => NbtTag::Compound(NbtCompoundType::decode(reader)?),
                 },
             );
         }
@@ -46,7 +46,7 @@ impl Encode for NbtCompoundType {
             vec.append(&mut elem.0.encode());
             vec.append(&mut elem.1.encode());
         }
-        vec.push(TypeId::TagEnd.to_u8());
+        vec.push(TypeId::End.to_u8());
         vec
     }
 }
