@@ -1,4 +1,4 @@
-pub mod string;
-pub mod numbers;
-pub mod lists;
 pub mod compound;
+pub mod lists;
+pub mod numbers;
+pub mod string;

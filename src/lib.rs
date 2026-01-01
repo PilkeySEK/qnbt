@@ -32,20 +32,17 @@ pub struct Nbt {
 }
 
 impl Nbt {
-    pub fn parse_from_bytes(
-        bytes: Vec<u8>,
-        is_network_nbt: bool,
-    ) -> Result<Self, NbtParseError> {
+    pub fn parse_from_bytes(bytes: Vec<u8>, is_network_nbt: bool) -> Result<Self, NbtParseError> {
         let mut reader: ByteReader = bytes.into_iter();
         let root_tag_type_id = TypeIdType::decode(&mut reader)?;
         if root_tag_type_id != TypeId::TagCompound.to_u8() {
             return Err(NbtParseError::UnexpectedTypeId);
         }
         let root_tag_name = if is_network_nbt {
-                None
-            } else {
-                Some(String::decode(&mut reader)?)
-            };
+            None
+        } else {
+            Some(String::decode(&mut reader)?)
+        };
         Ok(Self {
             root_compound_name: root_tag_name,
             root_compound: NbtCompoundType::decode(&mut reader)?,
@@ -204,20 +201,19 @@ impl TypeId {
     }
 }
 
-
 // these tests dont actually test anything, i just used them to print the result of parsing bigtest.nbt and hello_world.nbt
 // #[cfg(test)]
 // mod tests {
 //     use std::fs;
-// 
+//
 //     use super::*;
-// 
+//
 //     #[test]
 //     fn hello_world_nbt() {
 //         let bytes = fs::read("hello_world.nbt").unwrap();
 //         println!("{:?}", Nbt::parse_from_bytes(bytes, false));
 //     }
-// 
+//
 //     #[test]
 //     fn big_test_nbt() {
 //         let bytes = fs::read("bigtest.nbt").unwrap();

@@ -1,4 +1,7 @@
-use crate::{NbtList, NbtParseError, TypeId, TypeIdType, traits::{Decode, Encode}};
+use crate::{
+    NbtList, NbtParseError, TypeId, TypeIdType,
+    traits::{Decode, Encode},
+};
 
 impl Encode for Vec<i32> {
     fn encode(self) -> Vec<u8> {
@@ -95,7 +98,10 @@ impl Encode for NbtList {
 
 impl Decode for NbtList {
     fn decode(reader: &mut crate::ByteReader) -> Result<Self, crate::NbtParseError> {
-        fn decode_list<T: Decode>(length: i32, reader: &mut crate::ByteReader) -> Result<Vec<T>, NbtParseError> {
+        fn decode_list<T: Decode>(
+            length: i32,
+            reader: &mut crate::ByteReader,
+        ) -> Result<Vec<T>, NbtParseError> {
             let mut vec = Vec::new();
             for _ in 0..length {
                 vec.push(T::decode(reader)?);

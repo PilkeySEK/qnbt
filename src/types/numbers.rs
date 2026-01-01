@@ -1,4 +1,7 @@
-use crate::{traits::{Decode, Encode}, try_read};
+use crate::{
+    traits::{Decode, Encode},
+    try_read,
+};
 
 impl Encode for i8 {
     #[inline]
@@ -38,10 +41,7 @@ impl Encode for i16 {
 impl Decode for i16 {
     #[inline]
     fn decode(reader: &mut crate::ByteReader) -> Result<Self, crate::NbtParseError> {
-        Ok(Self::from_be_bytes([
-            try_read(reader)?,
-            try_read(reader)?,
-        ]))
+        Ok(Self::from_be_bytes([try_read(reader)?, try_read(reader)?]))
     }
 }
 
@@ -55,10 +55,7 @@ impl Encode for u16 {
 impl Decode for u16 {
     #[inline]
     fn decode(reader: &mut crate::ByteReader) -> Result<Self, crate::NbtParseError> {
-        Ok(Self::from_be_bytes([
-            try_read(reader)?,
-            try_read(reader)?,
-        ]))
+        Ok(Self::from_be_bytes([try_read(reader)?, try_read(reader)?]))
     }
 }
 

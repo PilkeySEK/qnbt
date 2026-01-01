@@ -1,19 +1,23 @@
-use crate::{NbtParseError, traits::{Decode, Encode}, try_read};
+use crate::{
+    NbtParseError,
+    traits::{Decode, Encode},
+    try_read,
+};
 
 impl Decode for String {
     fn decode(reader: &mut crate::ByteReader) -> Result<Self, crate::NbtParseError> {
         let length = u16::decode(reader)?;
-    let mut str_bytes: Vec<u8> = Vec::new();
-    for _ in 0..length {
-        str_bytes.push(try_read(reader)?);
-    }
-    let Ok(utf8_bytes) = mutf8::mutf8_to_utf8(&str_bytes) else {
-        return Err(NbtParseError::StringReadError);
-    };
-    match String::from_utf8(utf8_bytes.to_vec()) {
-        Ok(s) => Ok(s),
-        Err(_) => Err(NbtParseError::StringReadError),
-    }
+        let mut str_bytes: Vec<u8> = Vec::new();
+        for _ in 0..length {
+            str_bytes.push(try_read(reader)?);
+        }
+        let Ok(utf8_bytes) = mutf8::mutf8_to_utf8(&str_bytes) else {
+            return Err(NbtParseError::StringReadError);
+        };
+        match String::from_utf8(utf8_bytes.to_vec()) {
+            Ok(s) => Ok(s),
+            Err(_) => Err(NbtParseError::StringReadError),
+        }
     }
 }
 
@@ -30,7 +34,7 @@ impl Encode for String {
                 final_arr.append(&mut ((self.len() as i16).encode()));
                 final_arr.append(&mut bytes);
                 final_arr
-            },
+            }
             Err(e) => panic!("Failed to encode string into mutf8: {}", e),
         }
     }

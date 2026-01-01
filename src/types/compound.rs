@@ -1,4 +1,7 @@
-use crate::{NbtCompoundType, NbtList, NbtTag, TypeId, traits::{Decode, Encode}};
+use crate::{
+    NbtCompoundType, NbtList, NbtTag, TypeId,
+    traits::{Decode, Encode},
+};
 
 impl Decode for NbtCompoundType {
     fn decode(reader: &mut crate::ByteReader) -> Result<Self, crate::NbtParseError> {
@@ -11,21 +14,24 @@ impl Decode for NbtCompoundType {
                 break;
             }
             let tag_name = String::decode(reader)?;
-            map.insert(tag_name, match type_id {
-                TypeId::TagEnd => unreachable!(),
-                TypeId::TagByte => NbtTag::Byte(i8::decode(reader)?),
-                TypeId::TagShort => NbtTag::Short(i16::decode(reader)?),
-                TypeId::TagInt => NbtTag::Int(i32::decode(reader)?),
-                TypeId::TagLong => NbtTag::Long(i64::decode(reader)?),
-                TypeId::TagFloat => NbtTag::Float(f32::decode(reader)?),
-                TypeId::TagDouble => NbtTag::Double(f64::decode(reader)?),
-                TypeId::TagString => NbtTag::String(String::decode(reader)?),
-                TypeId::TagByteArray => NbtTag::ByteArray(<Vec<i8>>::decode(reader)?),
-                TypeId::TagIntArray => NbtTag::IntArray(<Vec<i32>>::decode(reader)?),
-                TypeId::TagLongArray => NbtTag::LongArray(<Vec<i64>>::decode(reader)?),
-                TypeId::TagList => NbtTag::List(NbtList::decode(reader)?),
-                TypeId::TagCompound => NbtTag::Compound(NbtCompoundType::decode(reader)?),
-            });
+            map.insert(
+                tag_name,
+                match type_id {
+                    TypeId::TagEnd => unreachable!(),
+                    TypeId::TagByte => NbtTag::Byte(i8::decode(reader)?),
+                    TypeId::TagShort => NbtTag::Short(i16::decode(reader)?),
+                    TypeId::TagInt => NbtTag::Int(i32::decode(reader)?),
+                    TypeId::TagLong => NbtTag::Long(i64::decode(reader)?),
+                    TypeId::TagFloat => NbtTag::Float(f32::decode(reader)?),
+                    TypeId::TagDouble => NbtTag::Double(f64::decode(reader)?),
+                    TypeId::TagString => NbtTag::String(String::decode(reader)?),
+                    TypeId::TagByteArray => NbtTag::ByteArray(<Vec<i8>>::decode(reader)?),
+                    TypeId::TagIntArray => NbtTag::IntArray(<Vec<i32>>::decode(reader)?),
+                    TypeId::TagLongArray => NbtTag::LongArray(<Vec<i64>>::decode(reader)?),
+                    TypeId::TagList => NbtTag::List(NbtList::decode(reader)?),
+                    TypeId::TagCompound => NbtTag::Compound(NbtCompoundType::decode(reader)?),
+                },
+            );
         }
         Ok(map)
     }
