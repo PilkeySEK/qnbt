@@ -1,6 +1,6 @@
-use crate::{CompoundType, NbtList, NbtTag, TypeId, traits::{Decode, Encode}};
+use crate::{NbtCompoundType, NbtList, NbtTag, TypeId, traits::{Decode, Encode}};
 
-impl Decode for CompoundType {
+impl Decode for NbtCompoundType {
     fn decode(reader: &mut crate::ByteReader) -> Result<Self, crate::NbtParseError> {
         let mut map = Self::new();
         loop {
@@ -24,14 +24,14 @@ impl Decode for CompoundType {
                 TypeId::TagIntArray => NbtTag::IntArray(<Vec<i32>>::decode(reader)?),
                 TypeId::TagLongArray => NbtTag::LongArray(<Vec<i64>>::decode(reader)?),
                 TypeId::TagList => NbtTag::List(NbtList::decode(reader)?),
-                TypeId::TagCompound => NbtTag::Compound(CompoundType::decode(reader)?),
+                TypeId::TagCompound => NbtTag::Compound(NbtCompoundType::decode(reader)?),
             });
         }
         Ok(map)
     }
 }
 
-impl Encode for CompoundType {
+impl Encode for NbtCompoundType {
     fn encode(self) -> Vec<u8> {
         let mut vec = Vec::new();
         for elem in self {

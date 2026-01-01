@@ -7,7 +7,7 @@ mod types;
 
 type TypeIdType = u8;
 type ByteReader = IntoIter<u8>;
-type CompoundType = HashMap<String, NbtTag>;
+pub type NbtCompoundType = HashMap<String, NbtTag>;
 
 #[inline]
 fn try_read(reader: &mut ByteReader) -> Result<u8, NbtParseError> {
@@ -28,7 +28,7 @@ pub enum NbtParseError {
 #[derive(Debug)]
 pub struct Nbt {
     pub root_compound_name: String,
-    pub root_compound: CompoundType,
+    pub root_compound: NbtCompoundType,
 }
 
 impl Nbt {
@@ -48,17 +48,17 @@ impl Nbt {
             };
         Ok(Self {
             root_compound_name: root_tag_name,
-            root_compound: CompoundType::decode(&mut reader)?,
+            root_compound: NbtCompoundType::decode(&mut reader)?,
         })
     }
 
-    pub fn encode_to_bytes(self, is_network_nbt: bool) -> Vec<u8> {
+    pub fn encode(root: NbtCompoundType, is_network_nbt: bool, root_name: String) -> Vec<u8> {
         let mut vec = Vec::new();
         vec.push(TypeId::TagCompound.to_u8());
         if !is_network_nbt {
-            vec.append(&mut self.root_compound_name.encode());
+            vec.append(&mut root_name.encode());
         }
-        vec.append(&mut self.root_compound.encode());
+        vec.append(&mut root.encode());
         vec
     }
 }
@@ -76,7 +76,7 @@ pub enum NbtTag {
     IntArray(Vec<i32>),
     LongArray(Vec<i64>),
     List(NbtList),
-    Compound(CompoundType),
+    Compound(NbtCompoundType),
 }
 
 impl NbtTag {
@@ -132,7 +132,7 @@ pub enum NbtList {
     IntArray(Vec<Vec<i32>>),
     LongArray(Vec<Vec<i64>>),
     List(Vec<NbtList>),
-    Compound(Vec<CompoundType>),
+    Compound(Vec<NbtCompoundType>),
 }
 
 #[derive(PartialEq, Eq)]
