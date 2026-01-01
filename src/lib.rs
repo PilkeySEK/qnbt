@@ -27,8 +27,8 @@ pub enum NbtParseError {
 
 #[derive(Debug)]
 pub struct Nbt {
-    pub root_compound_name: String,
-    pub root_compound: NbtCompoundType,
+    root_compound_name: Option<String>,
+    root_compound: NbtCompoundType,
 }
 
 impl Nbt {
@@ -42,14 +42,27 @@ impl Nbt {
             return Err(NbtParseError::UnexpectedTypeId);
         }
         let root_tag_name = if is_network_nbt {
-                String::new()
+                None
             } else {
-                String::decode(&mut reader)?
+                Some(String::decode(&mut reader)?)
             };
         Ok(Self {
             root_compound_name: root_tag_name,
             root_compound: NbtCompoundType::decode(&mut reader)?,
         })
+    }
+
+    #[inline]
+    pub fn get_root_compound(&mut self) -> &mut NbtCompoundType {
+        &mut self.root_compound
+    }
+
+    #[inline]
+    pub fn get_root_compound_name(&self) -> Option<&String> {
+        match &self.root_compound_name {
+            Some(s) => Some(s),
+            None => None,
+        }
     }
 
     pub fn encode(root: NbtCompoundType, is_network_nbt: bool, root_name: String) -> Vec<u8> {
